@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Luxury Costume Atelier</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat&family=Playfair+Display&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+
+<section class="hero">
+
+    <div class="hero-bg"></div>
+
+    <div class="container hero-content">
+        <div class="hero-left">
+            <div class="label fade-up">Atelier couture costumes</div>
+
+            <h1 class="fade-up delay-1">
+                Костюм,<br>
+                который работает<br>
+                на вашу победу
+            </h1>
+
+            <div class="gold-line fade-up delay-2"></div>
+
+            <p class="subtitle fade-up delay-3">
+                Авторские костюмы с идеальной посадкой и Swarovski
+            </p>
+
+            <a href="#form" class="btn fade-up delay-4">
+                Обсудить эскиз
+            </a>
+        </div>
+    </div>
+
+</section>
+
+<!-- SERVICES -->
+<section class="container fade">
+    <div class="grid">
+        <div class="card">
+            <h3>Фигурное катание</h3>
+            <p>Костюмы для прыжков, холода и динамики</p>
+        </div>
+        <div class="card">
+            <h3>Гимнастика</h3>
+            <p>Стразы, движение и эффект на ковре</p>
+        </div>
+    </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section class="container">
+    <h2 class="fade-up">Портфолио</h2>
+
+    <div class="portfolio">
+        <div class="item fade-up">
+            <img src="https://images.unsplash.com/photo-1520975916090-3105956dac38">
+            <div class="overlay">Смотреть</div>
+        </div>
+
+        <div class="item fade-up">
+            <img src="https://images.unsplash.com/photo-1508609349937-5ec4ae374ebf">
+            <div class="overlay">Смотреть</div>
+        </div>
+
+        <div class="item fade-up">
+            <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a">
+            <div class="overlay">Смотреть</div>
+        </div>
+    </div>
+</section>
+
+<!-- FORM -->
+<section class="container fade" id="form">
+    <h2>Оставить заявку</h2>
+
+    <input type="text" id="name" placeholder="Имя">
+    <input type="text" id="sport" placeholder="Вид спорта">
+    <input type="text" id="contact" placeholder="Контакт">
+    <textarea id="comment" placeholder="Комментарий"></textarea>
+
+    <button class="btn" onclick="sendToTelegram()">Отправить</button>
+</section>
+
+<script>
+// АНИМАЦИИ
+const faders = document.querySelectorAll('.fade');
+
+window.addEventListener('scroll', () => {
+    faders.forEach(el => {
+        const top = el.getBoundingClientRect().top;
+        if (top < window.innerHeight - 100) {
+            el.classList.add('show');
+        }
+    });
+});
+
+// TELEGRAM
+function sendToTelegram() {
+    const token = "ТВОЙ_ТОКЕН";
+    const chat_id = "ТВОЙ_CHAT_ID";
+
+    const text = `
+Заявка:
+Имя: ${document.getElementById('name').value}
+Спорт: ${document.getElementById('sport').value}
+Контакт: ${document.getElementById('contact').value}
+Комментарий: ${document.getElementById('comment').value}
+`;
+
+    fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+            chat_id: chat_id,
+            text: text
+        })
+    }).then(() => {
+        alert("Заявка отправлена!");
+    });
+}
+</script>
+<script>
+
+// REVEAL ANIMATION
+const elements = document.querySelectorAll('.fade-up');
+
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('show');
+        }
+    });
+});
+
+elements.forEach(el => observer.observe(el));
+
+
+// PARALLAX EFFECT
+window.addEventListener('scroll', () => {
+    const scroll = window.scrollY;
+    const bg = document.querySelector('.hero-bg');
+
+    bg.style.transform = `translateY(${scroll * 0.3}px) scale(1.1)`;
+});
+
+</script>
+
+</body>
+</html>
